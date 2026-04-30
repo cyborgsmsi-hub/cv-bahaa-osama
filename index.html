@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>بهاء أسامة حسين | سيرة ذاتية تفاعلية ثلاثية الأبعاد</title>
+    <!-- Fonts: Futuristic + Arabic -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', 'Cairo', sans-serif;
+            overflow-x: hidden;
+            color: #fff;
+            background-color: #050b1a;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            display: block;
+        }
+
+        .cv-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .cv-card {
+            max-width: 1320px;
+            width: 100%;
+            background: rgba(10, 20, 30, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(0, 255, 255, 0.45);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 255, 255, 0.2) inset, 0 0 25px rgba(0, 200, 255, 0.3);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .cv-grid {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .cv-col {
+            flex: 1 1 50%;
+            padding: 2rem 2rem 2.5rem;
+            transition: 0.3s;
+        }
+
+        .cv-col:first-child {
+            border-right: 1px solid rgba(0, 255, 255, 0.35);
+        }
+
+        @media (max-width: 900px) {
+            .cv-col:first-child {
+                border-right: none;
+                border-bottom: 1px solid rgba(0, 255, 255, 0.35);
+            }
+
+            .cv-col {
+                flex: 1 1 100%;
+                padding: 1.8rem;
+            }
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin-bottom: 1.2rem;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(135deg, #aaffff, #3a86ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-left: 4px solid #0ff;
+            padding-left: 0.9rem;
+        }
+
+        .arabic .section-title {
+            border-left: none;
+            border-right: 4px solid #0ff;
+            padding-left: 0;
+            padding-right: 0.9rem;
+        }
+
+        .name-headline {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #7df9ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #ccf;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px dashed rgba(0, 255, 255, 0.5);
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .info-icon {
+            font-size: 1.3rem;
+            filter: drop-shadow(0 0 3px cyan);
+        }
+
+        .skill-tag {
+            background: rgba(0, 200, 255, 0.15);
+            border: 1px solid #0ff;
+            border-radius: 30px;
+            padding: 0.25rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: 0.3rem 0.3rem 0 0;
+            backdrop-filter: blur(4px);
+        }
+
+        .experience-card {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid #0ff;
+            transition: 0.2s;
+        }
+
+        .arabic .experience-card {
+            border-left: none;
+            border-right: 3px solid #0ff;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exp-date {
+            font-size: 0.75rem;
+            color: #9cf;
+            letter-spacing: 0.5px;
+        }
+
+        .image-emblem {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .glow-img {
+            background: linear-gradient(145deg, #0a1620, #001c2c);
+            border-radius: 2rem;
+            padding: 0.8rem 1.8rem;
+            text-align: center;
+            border: 1px solid cyan;
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+            width: fit-content;
+            backdrop-filter: blur(8px);
+        }
+
+        .glow-img .arabic-logo {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd966, #ffaa33);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .glow-img p {
+            font-size: 0.85rem;
+            color: #ccf;
+            margin-top: 0.3rem;
+        }
+
+        hr {
+            border-color: rgba(0, 255, 255, 0.2);
+            margin: 1rem 0;
+        }
+
+        .arabic {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Cairo', 'Space Grotesk', sans-serif;
+        }
+
+        .arabic .info-item {
+            justify-content: flex-end;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem;
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border: none;
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-weight: bold;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 0 10px rgba(37, 211, 102, 0.4);
+            margin-top: 12px;
+            text-decoration: none;
+            width: fit-content;
+        }
+
+        .arabic .whatsapp-btn {
+            justify-content: center;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 18px #25D366;
+            background: linear-gradient(135deg, #20b859, #0e6d4f);
+        }
+
+        button.download-btn {
+            background: none;
+            border: 1px solid cyan;
+            border-radius: 30px;
+            color: cyan;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.8rem;
+            width: auto;
+            font-weight: 500;
+        }
+
+        button.download-btn:hover {
+            background: cyan;
+            color: #0a1a2a;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cv-card {
+            animation: fadeInUp 0.9s ease-out;
+        }
+
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .student-badge {
+            background: rgba(0, 255, 200, 0.2);
+            border-radius: 50px;
+            padding: 0.2rem 1rem;
+            font-size: 0.75rem;
+            display: inline-block;
+            border: 1px solid cyan;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="cv-container">
+        <div class="cv-card">
+            <div class="cv-grid">
+                <!-- ENGLISH COLUMN -->
+                <div class="cv-col">
+                    <div class="image-emblem">
+                        <div class="glow-img">
+                            <div class="arabic-logo">✒️ قلم تفتيات</div>
+                            <p>University of Electronics & Artificial Intelligence</p>
+                            <p style="font-size: 0.7rem;">⚡ AI & Embedded Systems Engineering</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="name-headline">Bahaa Osama Hussein</h1>
+                        <div class="subhead">Student of Electronics & AI Engineering · Hardware-Software Fusion</div>
+
+                        <div class="info-item"><span class="info-icon">🧑‍💻</span> <span>20 years old · Baghdad, Iraq
+                                <span class="student-badge">🎓 Undergraduate Student</span></span></div>
+                        <div class="info-item"><span class="info-icon">🎓</span> <span>B.Sc. in Electronics & Artificial
+                                Intelligence Engineering (2023–2027) · Current student</span></div>
+                        <div class="info-item"><span class="info-icon">🌐</span> <span>Languages: Arabic (Native),
+                                English (A2 – Pre-Intermediate, improving)</span></div>
+
+                        <hr>
+                        <div class="section-title">Core Expertise</div>
+                        <div>
+                            <span class="skill-tag">🔧 Hardware Design</span>
+                            <span class="skill-tag">⚡ Embedded Systems</span>
+                            <span class="skill-tag">🧠 Machine Learning</span>
+                            <span class="skill-tag">🐍 Python / C++</span>
+                            <span class="skill-tag">🌐 Full-Stack Web</span>
+                            <span class="skill-tag">🤖 Computer Vision Basics</span>
+                            <span class="skill-tag">📡 PCB & Circuit Analysis</span>
+                            <span class="skill-tag">📊 Data Science Tools</span>
+                        </div>
+
+                        <div class="section-title" style="margin-top: 1.5rem;">💼 Experience</div>
+                        <div class="experience-card">
+                            <div class="exp-title">📱 Zain Group – Technical Trainee</div>
+                            <div class="exp-date">2024 – Present (Part-time / Internship)</div>
+                            <p style="font-size: 0.9rem; margin-top: 6px;">Collaborated on telecom automation scripts,
+                                assisted in network monitoring dashboards and internal tools. Exposure to large-scale
+                                infrastructure and agile workflows.</p>
+                        </div>
+                        <div class="experience-card">
+                            <div class="exp-title">👨‍🏫 Student Technical Trainer (in progress)</div>
+                            <div class="exp-date">2025 – Current</div>
+                            <p style="font-size: 0.9rem; margin-top: 6px;">Beginning technical training program for
+                                students: leading introductory workshops on AI fundamentals, embedded hardware, and
+                                programming logic. Creating educational content and mentoring peers.</p>
+                        </div>
+
+                        <div class="section-title">🛠️ Hardware & Software Edge</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+                            <div style="flex:1; min-width: 140px;">
+                                <strong style="color:#7df9ff;">⚙️ Hardware Expertise</strong>
+                                <ul style="margin-top: 8px; margin-left: 1.2rem;">
+                                    <li>Microcontrollers (Arduino, ESP32)</li>
+                                    <li>Circuit simulation & PCB design</li>
+                                    <li>Sensors & actuators integration</li>
+                                    <li>Oscilloscopes, soldering, troubleshooting</li>
+                                </ul>
+                            </div>
+                            <div style="flex:1; min-width: 140px;">
+                                <strong style="color:#7df9ff;">💻 Software Mastery</strong>
+                                <ul style="margin-top: 8px; margin-left: 1.2rem;">
+                                    <li>Python, JavaScript, C++</li>
+                                    <li>React, Three.js, Node.js</li>
+                                    <li>Machine learning (Scikit-learn, TensorFlow basics)</li>
+                                    <li>Git, Linux, Database management</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="contact-flex">
+                            <a href="https://wa.me/9647755360561" target="_blank" class="whatsapp-btn">📱 WhatsApp
+                                Direct Contact</a>
+                            <button class="download-btn" id="download-btn">📸 Export as PNG (Snapshot)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ARABIC COLUMN -->
+                <div class="cv-col arabic">
+                    <div class="image-emblem">
+                        <div class="glow-img">
+                            <div class="arabic-logo">✒️ قلم تفتيات</div>
+                            <p>جامعة الإلكترونيات والذكاء الاصطناعي</p>
+                            <p style="font-size: 0.7rem;">⚡ كلية الهندسة – الأنظمة المدمجة والذكاء الاصطناعي</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="name-headline" style="font-family: 'Cairo';">بهاء أسامة حسين</h1>
+                        <div class="subhead">طالب هندسة إلكترونيات وذكاء اصطناعي | دمج العتاد والبرمجيات</div>
+
+                        <div class="info-item"><span class="info-icon">🧑‍💻</span> <span>20 عامًا · بغداد، العراق <span
+                                    class="student-badge">🎓 طالب جامعي</span></span></div>
+                        <div class="info-item"><span class="info-icon">🎓</span> <span>بكالوريوس هندسة الإلكترونيات
+                                والذكاء الاصطناعي (2023-2027) · طالب حاليًا</span></div>
+                        <div class="info-item"><span class="info-icon">🌐</span> <span>اللغات: العربية (لغة أم)،
+                                الإنجليزية (A2 – ما قبل المتوسط، تحسّن مستمر)</span></div>
+
+                        <hr>
+                        <div class="section-title">الخبرات الأساسية</div>
+                        <div>
+                            <span class="skill-tag">🔧 تصميم الهاردوير</span>
+                            <span class="skill-tag">⚡ الأنظمة المضمنة</span>
+                            <span class="skill-tag">🧠 تعلّم الآلة</span>
+                            <span class="skill-tag">🐍 بايثون / C++</span>
+                            <span class="skill-tag">🌐 تطوير ويب متكامل</span>
+                            <span class="skill-tag">🤖 أساسيات الرؤية الحاسوبية</span>
+                            <span class="skill-tag">📡 دوائر PCB وتحليل</span>
+                            <span class="skill-tag">📊 أدوات علوم البيانات</span>
+                        </div>
+
+                        <div class="section-title" style="margin-top: 1.5rem;">💼 الخبرات العملية</div>
+                        <div class="experience-card">
+                            <div class="exp-title">📱 مجموعة زين – متدرب تقني</div>
+                            <div class="exp-date">2024 – الآن (دوام جزئي / تدريب)</div>
+                            <p style="font-size: 0.9rem; margin-top: 6px;">المساهمة في تطوير نصوص أتمتة الاتصالات،
+                                المساعدة في لوحات مراقبة الشبكة والأدوات الداخلية. اكتساب خبرة في البنية التحتية واسعة
+                                النطاق وسير العمل agile.</p>
+                        </div>
+                        <div class="experience-card">
+                            <div class="exp-title">👨‍🏫 مدرب تقني للطلاب (بداية)</div>
+                            <div class="exp-date">2025 – حاليًا</div>
+                            <p style="font-size: 0.9rem; margin-top: 6px;">بداية برنامج تدريب تقني للطلاب: قيادة ورش عمل
+                                تمهيدية حول أساسيات الذكاء الاصطناعي، الإلكترونيات المضمنة، ومنطق البرمجة. إنشاء محتوى
+                                تعليمي وتوجيه الأقران.</p>
+                        </div>
+
+                        <div class="section-title">🛠️ براعة العتاد والبرمجيات</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+                            <div style="flex:1; min-width: 140px;">
+                                <strong style="color:#7df9ff;">⚙️ خبرة الهاردوير</strong>
+                                <ul style="margin-top: 8px; margin-right: 1.2rem;">
+                                    <li> المتحكمات الدقيقة (Arduino, ESP32)</li>
+                                    <li>محاكاة الدوائر وتصميم PCB</li>
+                                    <li>دمج الحساسات والمشغلات</li>
+                                    <li>أجهزة قياس الإشارات، اللحام، استكشاف الأعطال</li>
+                                </ul>
+                            </div>
+                            <div style="flex:1; min-width: 140px;">
+                                <strong style="color:#7df9ff;">💻 إتقان البرمجيات</strong>
+                                <ul style="margin-top: 8px; margin-right: 1.2rem;">
+                                    <li>بايثون، جافاسكريبت، C++</li>
+                                    <li>React, Three.js, Node.js</li>
+                                    <li>تعلّم الآلة (Scikit-learn, أساسيات TensorFlow)</li>
+                                    <li>Git، لينكس، إدارة قواعد البيانات</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="contact-flex" style="justify-content: flex-start;">
+                            <a href="https://wa.me/9647755360561" target="_blank" class="whatsapp-btn">📱 الواتساب
+                                المباشر</a>
+                            <button class="download-btn" id="download-btn-ar">📸 التقاط صورة CV</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-note">
+                ✨ "شاب عراقي يبني مستقبل الذكاء الاصطناعي والإلكترونيات" — سيرة ذاتية تفاعلية بتقنية 4K وثلاثية الأبعاد
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js 3D Background -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+
+        const canvas = document.getElementById('bg-canvas');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x050b1a);
+        scene.fog = new THREE.FogExp2(0x050b1a, 0.0035);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(2, 1.8, 8.2);
+        camera.lookAt(0, 0.2, 0);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: false, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Lighting
+        const ambient = new THREE.AmbientLight(0x22223b);
+        scene.add(ambient);
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
+        keyLight.position.set(2, 3, 4);
+        scene.add(keyLight);
+        const fillLight = new THREE.PointLight(0x2266ff, 0.5);
+        fillLight.position.set(-1, 2, -2);
+        scene.add(fillLight);
+        const warmFill = new THREE.PointLight(0xffaa66, 0.4);
+        warmFill.position.set(1.2, 1.5, 2);
+        scene.add(warmFill);
+
+        // Central AI Torus Knot
+        const knotGeo = new THREE.TorusKnotGeometry(1.1, 0.22, 220, 32, 3, 4);
+        const knotMat = new THREE.MeshStandardMaterial({ color: 0x00ccff, emissive: 0x0055aa, emissiveIntensity: 0.7, metalness: 0.8, roughness: 0.25 });
+        const knot = new THREE.Mesh(knotGeo, knotMat);
+        knot.castShadow = true;
+        scene.add(knot);
+
+        // Particle Cloud
+        const particleCount = 2100;
+        const particleGeo = new THREE.BufferGeometry();
+        const posArray = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+            posArray[i * 3] = (Math.random() - 0.5) * 18;
+            posArray[i * 3 + 1] = (Math.random() - 0.5) * 12;
+            posArray[i * 3 + 2] = (Math.random() - 0.5) * 14 - 4;
+        }
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particleMat = new THREE.PointsMaterial({ color: 0x44bbff, size: 0.045, transparent: true, blending: THREE.AdditiveBlending });
+        const particles = new THREE.Points(particleGeo, particleMat);
+        scene.add(particles);
+
+        // Orbiting tech spheres
+        const techSpheres = new THREE.Group();
+        const sphereMaterial = new THREE.MeshStandardMaterial({ color: 0x33ccff, emissive: 0x0088cc, emissiveIntensity: 0.4 });
+        for (let i = 0; i < 80; i++) {
+            const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), sphereMaterial);
+            sphere.position.set((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 7 - 1.5);
+            techSpheres.add(sphere);
+        }
+        scene.add(techSpheres);
+
+        // Grid floor
+        const gridFloor = new THREE.GridHelper(15, 32, 0x00aaff, 0x3377aa);
+        gridFloor.position.y = -1.7;
+        gridFloor.material.transparent = true;
+        gridFloor.material.opacity = 0.28;
+        scene.add(gridFloor);
+
+        // Rings
+        const ringMatGlow = new THREE.MeshStandardMaterial({ color: 0x77ccff, emissive: 0x2266aa });
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.045, 80, 200), ringMatGlow);
+        ring1.rotation.x = Math.PI / 2;
+        scene.add(ring1);
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.04, 80, 200), ringMatGlow);
+        ring2.rotation.z = Math.PI / 2.5;
+        scene.add(ring2);
+
+        // Glints
+        const glintCount = 1500;
+        const glintGeo = new THREE.BufferGeometry();
+        const glintPos = new Float32Array(glintCount * 3);
+        for (let i = 0; i < glintCount; i++) {
+            const radius = 2.3 + Math.random() * 1.2;
+            const angle = Math.random() * Math.PI * 2;
+            glintPos[i * 3] = Math.cos(angle) * radius;
+            glintPos[i * 3 + 1] = Math.sin(angle) * radius * 0.6;
+            glintPos[i * 3 + 2] = (Math.random() - 0.5) * 2.2;
+        }
+        glintGeo.setAttribute('position', new THREE.BufferAttribute(glintPos, 3));
+        const glintMat = new THREE.PointsMaterial({ color: 0x88ddff, size: 0.025, transparent: true, blending: THREE.AdditiveBlending });
+        const glintPoints = new THREE.Points(glintGeo, glintMat);
+        scene.add(glintPoints);
+
+        let time = 0;
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            time += 0.009;
+
+            knot.rotation.x = Math.sin(time * 0.4) * 0.3;
+            knot.rotation.y += 0.004;
+            knot.rotation.z = Math.cos(time * 0.25) * 0.2;
+
+            ring1.rotation.z += 0.003;
+            ring2.rotation.x += 0.002;
+            ring2.rotation.y += 0.001;
+
+            particles.rotation.y += 0.0006;
+            particles.rotation.x = Math.sin(time * 0.12) * 0.1;
+
+            techSpheres.children.forEach((child, idx) => {
+                child.position.y += Math.sin(time + idx) * 0.0015;
+                child.position.x += Math.cos(time * 0.4 + idx) * 0.001;
+            });
+
+            glintPoints.rotation.y += 0.002;
+
+            camera.position.x += (0 - camera.position.x) * 0.02;
+            camera.position.y += (1.6 - camera.position.y) * 0.02;
+            camera.lookAt(0, 0.2, 0);
+
+            renderer.render(scene, camera);
+        }
+        animate3D();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+
+    <!-- HTML2Canvas Export -->
+    <script>
+        (function () {
+            function captureCV() {
+                const card = document.querySelector('.cv-card');
+                if (typeof html2canvas === 'undefined') {
+                    const script = document.createElement('script');
+                    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+                    script.onload = () => performCapture(card);
+                    document.head.appendChild(script);
+                } else {
+                    performCapture(card);
+                }
+            }
+            function performCapture(element) {
+                html2canvas(element, {
+                    scale: 2.8,
+                    backgroundColor: null,
+                    useCORS: true,
+                    logging: false,
+                    allowTaint: false
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'Bahaa_Osama_Hussein_CV.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                }).catch(err => console.warn('export error', err));
+            }
+            const btnEn = document.getElementById('download-btn');
+            const btnAr = document.getElementById('download-btn-ar');
+            if (btnEn) btnEn.addEventListener('click', captureCV);
+            if (btnAr) btnAr.addEventListener('click', captureCV);
+        })();
+    </script>
+</body>
+
+</html>
